@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-dot
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.iso3166usadotcompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-usa-dot")
+  (:iri-base "https://itonami.cloud/ns/iso3166-usa-dot-compliance#")
+
+  (class :iso3166-usa-dot-compliance/RegulatoryAnchor
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-dot-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-dot-compliance/anchorId)
+    (:required [:iso3166-usa-dot-compliance/anchorId :iso3166-usa-dot-compliance/cfrTitle :iso3166-usa-dot-compliance/sectionNumber :iso3166-usa-dot-compliance/headingText :iso3166-usa-dot-compliance/quotedSpan :iso3166-usa-dot-compliance/verificationStatus :iso3166-usa-dot-compliance/lastVerifiedAt :iso3166-usa-dot-compliance/titleId :iso3166-usa-dot-compliance/verificationId :iso3166-usa-dot-compliance/serviceId])
+    (:invariant "quotedSpan must be non-empty and verificationStatus must be 'verified' before the anchor is considered catalog-ready.")
+    (:meaning "Enforces that every regulatory anchor has a byte-exact quoted span and a verified heading confirmed against the eCFR versioner API."))
+
+  (class :iso3166-usa-dot-compliance/CfrTitle
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-dot-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-dot-compliance/titleId)
+    (:required [:iso3166-usa-dot-compliance/titleId :iso3166-usa-dot-compliance/titleNumber :iso3166-usa-dot-compliance/titleName :iso3166-usa-dot-compliance/anchorCount :iso3166-usa-dot-compliance/isActive])
+    (:invariant "exitCode must be one of {0, 1, 2} and if networkFailure is true then exitCode must be 2.")
+    (:meaning "Ensures that a verification run records its exit code and anchor count, and that a network failure is explicitly flagged rather than silentl"))
+
+  (class :iso3166-usa-dot-compliance/CitationVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-dot-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-dot-compliance/verificationId)
+    (:required [:iso3166-usa-dot-compliance/verificationId :iso3166-usa-dot-compliance/runTimestamp :iso3166-usa-dot-compliance/exitCode :iso3166-usa-dot-compliance/anchorsChecked :iso3166-usa-dot-compliance/driftCount :iso3166-usa-dot-compliance/networkFailure])
+    (:invariant "isConfirmed must be true only when confirmationDate is set and searchedTitle is non-empty.")
+    (:meaning "Guarantees that a checked negative is only confirmed after a documented search across the relevant CFR title."))
+
+  (class :iso3166-usa-dot-compliance/CheckedNegative
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-dot-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-dot-compliance/negativeId)
+    (:required [:iso3166-usa-dot-compliance/negativeId :iso3166-usa-dot-compliance/expectedProvision :iso3166-usa-dot-compliance/searchedTitle :iso3166-usa-dot-compliance/confirmationDate :iso3166-usa-dot-compliance/isConfirmed :iso3166-usa-dot-compliance/titleId])
+    (:invariant "parentCode must match the pattern of a valid ISO 3166 alpha-2 or alpha-3 country code.")
+    (:meaning "Maintains the hierarchical integrity of ISO 3166 agency codes by enforcing that parentCode is a valid ISO 3166 country code."))
+
+  (class :iso3166-usa-dot-compliance/ComplianceService
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-dot-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-dot-compliance/serviceId)
+    (:required [:iso3166-usa-dot-compliance/serviceId :iso3166-usa-dot-compliance/ooyakeId :iso3166-usa-dot-compliance/officialUrl :iso3166-usa-dot-compliance/headRole :iso3166-usa-dot-compliance/licenseType :iso3166-usa-dot-compliance/isPublicOss :iso3166-usa-dot-compliance/socialImpact :iso3166-usa-dot-compliance/agencyId])
+    (:invariant "ooyakeId must be non-empty and licenseType must be a recognized open-source license identifier.")
+    (:meaning "Ensures that a compliance service is properly linked to its parent agency and carries the required governance metadata."))
+
+  (class :iso3166-usa-dot-compliance/Iso3166Agency
+    (:extends [:kotoba/Resource])
+    (:implements [:iso3166-usa-dot-compliance/DomainGovernedArtifact])
+    (:primary-key :iso3166-usa-dot-compliance/agencyId)
+    (:required [:iso3166-usa-dot-compliance/agencyId :iso3166-usa-dot-compliance/iso3166Code :iso3166-usa-dot-compliance/parentCode :iso3166-usa-dot-compliance/domainCategory :iso3166-usa-dot-compliance/waveNumber])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An ISO 3166 agency-level entity representing a government sub-national agency with its own procurement and compliance domain."))
+
+  (relation :iso3166-usa-dot-compliance/titleContainsAnchor
+    (:from :iso3166-usa-dot-compliance/CfrTitle)
+    (:to :iso3166-usa-dot-compliance/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-dot-compliance/titleId))
+
+  (relation :iso3166-usa-dot-compliance/verificationCoversAnchor
+    (:from :iso3166-usa-dot-compliance/CitationVerification)
+    (:to :iso3166-usa-dot-compliance/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-dot-compliance/verificationId))
+
+  (relation :iso3166-usa-dot-compliance/agencyHostsService
+    (:from :iso3166-usa-dot-compliance/Iso3166Agency)
+    (:to :iso3166-usa-dot-compliance/ComplianceService)
+    (:foreign-key :iso3166-usa-dot-compliance/agencyId))
+
+  (relation :iso3166-usa-dot-compliance/serviceCatalogsAnchors
+    (:from :iso3166-usa-dot-compliance/ComplianceService)
+    (:to :iso3166-usa-dot-compliance/RegulatoryAnchor)
+    (:foreign-key :iso3166-usa-dot-compliance/serviceId))
+
+  (relation :iso3166-usa-dot-compliance/titleContainsNegative
+    (:from :iso3166-usa-dot-compliance/CfrTitle)
+    (:to :iso3166-usa-dot-compliance/CheckedNegative)
+    (:foreign-key :iso3166-usa-dot-compliance/titleId))
+
+  (action :iso3166-usa-dot-compliance/verify-citation-anchors
+    (:target :iso3166-usa-dot-compliance/CitationVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a verification run that re-fetches all regulatory anchors against the eCFR versioner API and records the result."))
+
+  (action :iso3166-usa-dot-compliance/register-checked-negative
+    (:target :iso3166-usa-dot-compliance/CheckedNegative)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Documents a provision that was expected but confirmed absent from the CFR, with search parameters and confirmation date."))
+
+  (action :iso3166-usa-dot-compliance/promote-regulatory-anchor
+    (:target :iso3166-usa-dot-compliance/RegulatoryAnchor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the verification status of a regulatory anchor after a successful re-verification against the eCFR source."))
+
+  (action :iso3166-usa-dot-compliance/activate-cfr-title
+    (:target :iso3166-usa-dot-compliance/CfrTitle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a CFR title as active in the catalog, enabling it to receive new regulatory anchors and checked negatives."))
+
+  (action :iso3166-usa-dot-compliance/register-compliance-service
+    (:target :iso3166-usa-dot-compliance/ComplianceService)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new independent operator compliance service under an ISO 3166 agency-level entity."))
+
+)
