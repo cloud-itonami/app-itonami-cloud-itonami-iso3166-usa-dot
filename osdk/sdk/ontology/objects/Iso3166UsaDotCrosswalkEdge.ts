@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAnchor } from './RegulatoryAnchor.js';
-import type { CheckedNegative } from './CheckedNegative.js';
+import type { Iso3166UsaDotConceptNode } from './Iso3166UsaDotConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CfrTitle {
+export namespace Iso3166UsaDotCrosswalkEdge {
   export type PropertyKeys =
-    | 'anchorCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'titleId'
-    | 'titleName'
-    | 'titleNumber'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anchors: RegulatoryAnchor.ObjectSet;
-    readonly negatives: CheckedNegative.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166UsaDotConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anchorCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,27 +82,33 @@ export namespace CfrTitle {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitleId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly titleId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitleName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly titleName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TitleNumber'
+     *   display name: 'TargetConceptCode'
      */
-    readonly titleNumber: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace CfrTitle {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CfrTitle, CfrTitle.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaDotCrosswalkEdge, Iso3166UsaDotCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CfrTitle.Props = keyof CfrTitle.Props,
-  > = $Osdk.Instance<CfrTitle, OPTIONS, K>;
+    K extends keyof Iso3166UsaDotCrosswalkEdge.Props = keyof Iso3166UsaDotCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166UsaDotCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CfrTitle.Props = keyof CfrTitle.Props,
+    K extends keyof Iso3166UsaDotCrosswalkEdge.Props = keyof Iso3166UsaDotCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CfrTitle extends $ObjectTypeDefinition {
+export interface Iso3166UsaDotCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CfrTitle';
-  primaryKeyApiName: 'titleId';
+  apiName: 'Iso3166UsaDotCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CfrTitle.ObjectSet;
-    props: CfrTitle.Props;
-    linksType: CfrTitle.Links;
-    strictProps: CfrTitle.StrictProps;
-    requiredProps: 'titleId';
-    apiName: 'CfrTitle';
-    description: 'A Code of Federal Regulations title containing transportation-related regulatory anchors.';
-    displayName: 'CFR Title';
+    objectSet: Iso3166UsaDotCrosswalkEdge.ObjectSet;
+    props: Iso3166UsaDotCrosswalkEdge.Props;
+    linksType: Iso3166UsaDotCrosswalkEdge.Links;
+    strictProps: Iso3166UsaDotCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166UsaDotCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-USA-DOT concepts to external registries.';
+    displayName: 'ISO3166-USA-DOT Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,31 +160,42 @@ export interface CfrTitle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anchors: $ObjectMetadata.Link<RegulatoryAnchor, true>;
-      negatives: $ObjectMetadata.Link<CheckedNegative, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166UsaDotConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'titleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorCount'
+       *   display name: 'CanonicalTargetId'
        */
-      anchorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +217,33 @@ export interface CfrTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitleId'
+       *   display name: 'OntologyVerificationState'
        */
-      titleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitleName'
+       *   display name: 'RepositoryAnchorId'
        */
-      titleName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TitleNumber'
+       *   display name: 'TargetConceptCode'
        */
-      titleNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,21 +257,21 @@ export interface CfrTitle extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CfrTitle';
+    rid: 'ri.Iso3166UsaDotCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'titleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CfrTitle = {
+export const Iso3166UsaDotCrosswalkEdge = {
   type: 'object',
-  apiName: 'CfrTitle',
+  apiName: 'Iso3166UsaDotCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'titleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CfrTitle',
+    rid: 'ri.Iso3166UsaDotCrosswalkEdge',
   },
-} satisfies CfrTitle & { internalDoNotUseMetadata: { rid: string } } as CfrTitle;
+} satisfies Iso3166UsaDotCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaDotCrosswalkEdge;
