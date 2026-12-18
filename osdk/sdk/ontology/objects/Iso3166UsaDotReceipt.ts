@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceService } from './ComplianceService.js';
+import type { Iso3166UsaDotSchemeEntry } from './Iso3166UsaDotSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,43 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Iso3166Agency {
+export namespace Iso3166UsaDotReceipt {
   export type PropertyKeys =
-    | 'agencyId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainCategory'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Code'
-    | 'parentCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'waveNumber';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly services: ComplianceService.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaDotSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgencyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agencyId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainCategory'
-     */
-    readonly domainCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +70,39 @@ export namespace Iso3166Agency {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentCode'
+     *   display name: 'ReceiptId'
      */
-    readonly parentCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,41 +118,41 @@ export namespace Iso3166Agency {
     /**
      *   property status: active
      *
-     *   display name: 'WaveNumber'
+     *   display name: 'VerifiedAt'
      */
-    readonly waveNumber: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Iso3166Agency, Iso3166Agency.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaDotReceipt, Iso3166UsaDotReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Iso3166Agency.Props = keyof Iso3166Agency.Props,
-  > = $Osdk.Instance<Iso3166Agency, OPTIONS, K>;
+    K extends keyof Iso3166UsaDotReceipt.Props = keyof Iso3166UsaDotReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaDotReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Iso3166Agency.Props = keyof Iso3166Agency.Props,
+    K extends keyof Iso3166UsaDotReceipt.Props = keyof Iso3166UsaDotReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Iso3166Agency extends $ObjectTypeDefinition {
+export interface Iso3166UsaDotReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Iso3166Agency';
-  primaryKeyApiName: 'agencyId';
+  apiName: 'Iso3166UsaDotReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Iso3166Agency.ObjectSet;
-    props: Iso3166Agency.Props;
-    linksType: Iso3166Agency.Links;
-    strictProps: Iso3166Agency.StrictProps;
-    requiredProps: 'agencyId';
-    apiName: 'Iso3166Agency';
-    description: 'An ISO 3166 agency-level entity representing a government sub-national agency with its own procurement and compliance domain.';
-    displayName: 'ISO 3166 Agency';
+    objectSet: Iso3166UsaDotReceipt.ObjectSet;
+    props: Iso3166UsaDotReceipt.Props;
+    linksType: Iso3166UsaDotReceipt.Links;
+    strictProps: Iso3166UsaDotReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaDotReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-DOT.';
+    displayName: 'ISO3166-USA-DOT Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,36 +160,30 @@ export interface Iso3166Agency extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      services: $ObjectMetadata.Link<ComplianceService, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaDotSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'agencyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgencyId'
+       *   display name: 'CanonicalTargetId'
        */
-      agencyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainCategory'
-       */
-      domainCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +205,39 @@ export interface Iso3166Agency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentCode'
+       *   display name: 'ReceiptId'
        */
-      parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,25 +253,25 @@ export interface Iso3166Agency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WaveNumber'
+       *   display name: 'VerifiedAt'
        */
-      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.Iso3166Agency';
+    rid: 'ri.Iso3166UsaDotReceipt';
     status: 'ACTIVE';
-    titleProperty: 'agencyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Iso3166Agency = {
+export const Iso3166UsaDotReceipt = {
   type: 'object',
-  apiName: 'Iso3166Agency',
+  apiName: 'Iso3166UsaDotReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'agencyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Iso3166Agency',
+    rid: 'ri.Iso3166UsaDotReceipt',
   },
-} satisfies Iso3166Agency & { internalDoNotUseMetadata: { rid: string } } as Iso3166Agency;
+} satisfies Iso3166UsaDotReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaDotReceipt;

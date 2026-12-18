@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace promoteRegulatoryAnchor {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anchorId: {
-      displayName: 'AnchorId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    cfrTitle: {
-      displayName: 'CfrTitle';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,38 +59,32 @@ export namespace promoteRegulatoryAnchor {
       nullable: false;
       type: 'string';
     };
-    headingText: {
-      displayName: 'HeadingText';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    lastVerifiedAt: {
-      displayName: 'LastVerifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    quotedSpan: {
-      displayName: 'QuotedSpan';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sectionNumber: {
-      displayName: 'SectionNumber';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    serviceId: {
-      displayName: 'ServiceId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    titleId: {
-      displayName: 'TitleId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -95,27 +101,19 @@ export namespace promoteRegulatoryAnchor {
       nullable: false;
       type: 'string';
     };
-    verificationId: {
-      displayName: 'VerificationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    verificationStatus: {
-      displayName: 'VerificationStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Updates the verification status of a regulatory anchor after a successful re-verification against the eCFR source.
+   * Deterministically register a ISO3166-USA-DOT concept node from the official codebook.
    */
   export interface Params {
-    readonly anchorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly cfrTitle: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -125,96 +123,89 @@ export namespace promoteRegulatoryAnchor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly headingText: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quotedSpan?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sectionNumber: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly serviceId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly titleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly verificationId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly verificationStatus?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the verification status of a regulatory anchor after a successful re-verification against the eCFR source.
+     * Deterministically register a ISO3166-USA-DOT concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: promoteRegulatoryAnchor.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<promoteRegulatoryAnchor.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates the verification status of a regulatory anchor after a successful re-verification against the eCFR source.
+ * Deterministically register a ISO3166-USA-DOT concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} anchorId
- * @param {ActionParam.PrimitiveType<"string">} cfrTitle
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} headingText
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
- * @param {ActionParam.PrimitiveType<"string">} [quotedSpan]
- * @param {ActionParam.PrimitiveType<"string">} sectionNumber
- * @param {ActionParam.PrimitiveType<"string">} [serviceId]
- * @param {ActionParam.PrimitiveType<"string">} [titleId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [verificationId]
- * @param {ActionParam.PrimitiveType<"string">} [verificationStatus]
  */
-export interface promoteRegulatoryAnchor extends ActionDefinition<promoteRegulatoryAnchor.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'promoteRegulatoryAnchor';
-    description: 'Updates the verification status of a regulatory anchor after a successful re-verification against the eCFR source.';
-    displayName: 'Promote Regulatory Anchor';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-USA-DOT concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      RegulatoryAnchor: {
+      Iso3166UsaDotConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: promoteRegulatoryAnchor.ParamsDefinition;
-    rid: 'ri.action.promote-regulatory-anchor';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'promote-regulatory-anchor';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: promoteRegulatoryAnchor.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'promoteRegulatoryAnchor';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'promote-regulatory-anchor';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const promoteRegulatoryAnchor: promoteRegulatoryAnchor = {
-  apiName: 'promoteRegulatoryAnchor',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'promote-regulatory-anchor',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
